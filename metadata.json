@@ -1,0 +1,6 @@
+{
+  "name": "Kairo Connect",
+  "description": "Semua kebutuhan mahasiswa Indonesia di Kairo dalam satu aplikasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

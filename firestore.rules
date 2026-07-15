@@ -1,0 +1,101 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if user is the owner (assuming documents have userId field)
+    function isOwner() {
+      return isAuthenticated() && resource.data.userId == request.auth.uid;
+    }
+
+    // Check if user is setting themselves as owner
+    function isSettingOwner() {
+      return isAuthenticated() && request.resource.data.userId == request.auth.uid;
+    }
+
+    // Users
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // Shipments (Bagasi & Cargo)
+    match /shipments/{shipmentId} {
+      allow read: if isAuthenticated();
+      allow create: if isSettingOwner();
+      allow update, delete: if isOwner();
+    }
+    
+    // Wallet Transactions
+    match /wallet_transactions/{transactionId} {
+      allow read, write: if isAuthenticated() && (resource == null || resource.data.userId == request.auth.uid) && request.resource.data.userId == request.auth.uid;
+    }
+
+    // Marketplace
+    match /marketplace/{itemId} {
+      allow read: if isAuthenticated();
+      allow create: if isSettingOwner();
+      allow update, delete: if isOwner();
+    }
+
+    // Forum
+    match /forum/{questionId} {
+      allow read: if isAuthenticated();
+      allow create: if isSettingOwner();
+      allow update, delete: if isOwner();
+    }
+
+    // Apartemen
+    match /apartemen/{aptId} {
+      allow read: if isAuthenticated();
+      allow create: if isSettingOwner();
+      allow update, delete: if isOwner();
+    }
+
+    // Roommates
+    match /roommates/{postingId} {
+      allow read: if isAuthenticated();
+      allow create: if isSettingOwner();
+      allow update, delete: if isOwner();
+    }
+
+    // Tutors
+    match /tutors/{tutorId} {
+      allow read: if isAuthenticated();
+      allow create: if isSettingOwner();
+      allow update, delete: if isOwner();
+    }
+
+    // Jobs
+    match /jobs/{jobId} {
+      allow read: if isAuthenticated();
+      allow create: if isSettingOwner();
+      allow update, delete: if isOwner();
+    }
+
+    // Events
+    match /events/{eventId} {
+      allow read: if isAuthenticated();
+      allow create: if isSettingOwner();
+      allow update, delete: if isOwner();
+    }
+
+    // Kampus Info
+    match /kampus_info/{infoId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated(); // Should be admin only in real app
+      allow update, delete: if isAuthenticated();
+    }
+
+    // Nomor Penting
+    match /nomor_penting/{numId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated(); // Should be admin only in real app
+      allow update, delete: if isAuthenticated();
+    }
+  }
+}

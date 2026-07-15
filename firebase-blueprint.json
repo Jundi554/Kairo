@@ -1,0 +1,47 @@
+{
+  "collections": {
+    "users": {
+      "description": "Store user profiles and settings",
+      "fields": {
+        "name": { "type": "string", "description": "Full name" },
+        "email": { "type": "string", "description": "User email" },
+        "avatar": { "type": "string", "description": "Profile picture URL" },
+        "bio": { "type": "string", "description": "User bio" },
+        "whatsappNumber": { "type": "string", "description": "WhatsApp number" },
+        "location": { "type": "string", "description": "User location" },
+        "stats": {
+          "type": "map",
+          "fields": {
+            "rating": { "type": "number" },
+            "totalBagasi": { "type": "number" },
+            "totalCargo": { "type": "number" }
+          }
+        },
+        "createdAt": { "type": "timestamp" },
+        "updatedAt": { "type": "timestamp" }
+      }
+    },
+    "shipments": {
+      "description": "Store shipments (bagasi/cargo) tracking info",
+      "fields": {
+        "userId": { "type": "string", "description": "Owner of the shipment" },
+        "type": { "type": "string", "description": "bagasi or cargo" },
+        "status": { "type": "string", "description": "active, completed, cancelled" },
+        "trackingNumber": { "type": "string" },
+        "origin": { "type": "string" },
+        "destination": { "type": "string" },
+        "createdAt": { "type": "timestamp" }
+      }
+    },
+    "wallet_transactions": {
+      "description": "Store wallet transactions",
+      "fields": {
+        "userId": { "type": "string" },
+        "amount": { "type": "number" },
+        "type": { "type": "string", "description": "topup, withdraw, payment" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "timestamp" }
+      }
+    }
+  }
+}

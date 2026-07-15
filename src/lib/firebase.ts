@@ -1,0 +1,22 @@
+import { initializeApp } from 'firebase/app';
+import { getAuth, GoogleAuthProvider } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
+
+const firebaseConfig = {
+  projectId: "halogen-radius-jqlhg",
+  appId: "1:399031270537:web:d912d480e44a2245c65a58",
+  apiKey: "AIzaSyCi5XT9O4h4TpS1zHTtPh4M2n2jvHcLmbw",
+  authDomain: "halogen-radius-jqlhg.firebaseapp.com",
+  storageBucket: "halogen-radius-jqlhg.firebasestorage.app",
+  messagingSenderId: "399031270537"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+
+// Initialize Services
+export const auth = getAuth(app);
+export const db = getFirestore(app);
+export const googleProvider = new GoogleAuthProvider();
+
+export default app;
